@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#080c17" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="H.J.S Arcade" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="description" content="مكتبة ألعاب NES الخاصة بك، تعمل محلياً على iPhone." />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+  <title>H.J.S Arcade</title>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="app-header">
+    <a class="brand" href="#library" aria-label="H.J.S Arcade الرئيسية">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span><strong>H.J.S</strong><small>ARCADE / POCKET</small></span>
+    </a>
+    <div class="header-actions">
+      <button id="shareBtn" class="outline-button" type="button" title="مشاركة الرابط">📤 شارك</button>
+      <button id="installHint" class="icon-button" type="button" aria-label="طريقة التثبيت" title="طريقة التثبيت">□↑</button>
+      <button id="addGamesBtn" class="primary-button" type="button"><span>＋</span> أضف ألعابك</button>
+    </div>
+  </header>
+
+  <main id="library" class="page-shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> مكتبتك. على جهازك. دائماً معك.</div>
+        <h1>ذكريات لا تنتهي...<br /><em>واللعب مستمر!</em></h1>
+        <p>ابدأ باللعبة المضمّنة، أو استورد ملفات NES التي تملكها. اللعبة والحفظ يبقيان على هذا الـ iPhone بعد التنزيل.</p>
+        <div class="hero-actions">
+          <button id="heroAddBtn" class="primary-button large" type="button">＋ استيراد لعبة</button>
+          <span class="privacy-note"><span class="lock-icon">⌑</span> لا يتم رفع ألعابك</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="hero-console"><div class="console-screen"><div class="screen-scan"></div><b>H.J.S</b><span>PLAYER 01</span></div><div class="console-controls"><i></i><i></i><b></b><b></b></div><div class="console-light"></div></div>
+        <span class="floating-tag tag-top">8-BIT / FOREVER</span><span class="floating-tag tag-bottom">INSERT MEMORY</span>
+      </div>
+    </section>
+
+    <section class="library-section" aria-labelledby="libraryTitle">
+      <div class="section-heading">
+        <div><span class="section-index">01 / LIBRARY</span><h2 id="libraryTitle">مكتبة الألعاب <span id="gameCount" class="count-pill">0</span></h2></div>
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="ابحث في مكتبتك" autocomplete="off" /></label>
+      </div>
+      <div id="gameGrid" class="game-grid"></div>
+      <div id="emptyState" class="empty-state">
+        <div class="empty-symbol"><span>＋</span></div>
+        <h3>رفّك ينتظر أول لعبة</h3>
+        <p>اختر ملفات <b>.nes</b> من تطبيق «الملفات». الاستيراد يتم محلياً على هذا الجهاز.</p>
+        <button id="emptyAddBtn" class="outline-button" type="button">اختر ملفات NES</button>
+        <small>تنبيه: أضف فقط الألعاب التي تملك حق استخدامها.</small>
+      </div>
+      <div id="emptySearch" class="empty-state compact hidden"><h3>لم نجد لعبة بهذا الاسم</h3><p>جرّب كلمة أخرى.</p></div>
+    </section>
+    <footer class="site-footer"><span>H.J.S ARCADE <b>·</b> LOCAL FIRST</span><span>اللعبة المضمّنة تُنزّل للجهاز؛ ملفاتك لا تُرفع</span></footer>
+  </main>
+
+  <input id="romPicker" type="file" accept=".nes,application/octet-stream" multiple hidden />
+  <input id="backupPicker" type="file" accept=".json,.sav,.bin,application/json,application/octet-stream" hidden />
+
+  <div id="gameModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <section class="game-modal">
+      <button id="closeModal" class="close-button" type="button" aria-label="إغلاق">×</button>
+      <div class="modal-cover" id="modalCover"><img id="modalCoverImg" alt="" hidden /><div class="cover-glow"></div><div class="cover-chip">NES / 8-BIT</div><div class="cover-letter">H<span>J</span>S</div><div class="cover-lines"></div></div>
+      <div class="modal-info"><span class="section-index">READY PLAYER ONE</span><h2 id="modalTitle"></h2><p id="modalMeta"></p><div class="modal-buttons"><button id="playBtn" class="primary-button large" type="button">▶ ابدأ اللعب</button><button id="resumeBtn" class="outline-button" type="button">↻ استئناف الحفظ</button></div><div class="modal-tools"><button id="exportSaveBtn" type="button">تصدير الحفظ</button><button id="renameBtn" type="button">إعادة تسمية</button><button id="deleteGameBtn" class="danger-button" type="button">حذف من المكتبة</button></div></div>
+    </section>
+  </div>
+
+  <section id="player" class="player hidden" aria-label="مشغل NES">
+    <div class="player-topbar">
+      <button id="backBtn" class="player-back" type="button"><span>‹</span><span>المكتبة</span></button>
+      <div class="now-playing"><span class="playing-indicator"></span><span id="nowPlayingTitle">NES</span></div>
+      <div class="player-tools">
+        <button id="quickSaveBtn" type="button" title="حفظ سريع">حفظ</button><button id="quickLoadBtn" type="button" title="تحميل سريع">استئناف</button><button id="playerMenuBtn" class="more-button" type="button" aria-label="المزيد">···</button>
+      </div>
+    </div>
+    <div class="game-stage"><canvas id="screen" width="256" height="240" aria-label="شاشة اللعبة"></canvas><div id="crtLayer" class="crt-layer hidden"></div><div id="loadingGame" class="loading-game hidden"><span class="loader"></span><p>تهيئة الجهاز...</p></div></div>
+    <div id="touchControls" class="touch-controls">
+      <div id="dpad" class="dpad" aria-label="الاتجاهات"><button data-direction="up" aria-label="أعلى">▲</button><button data-direction="left" aria-label="يسار">◀</button><span class="dpad-center"></span><button data-direction="right" aria-label="يمين">▶</button><button data-direction="down" aria-label="أسفل">▼</button></div>
+      <div class="system-buttons"><button data-action="select">SELECT</button><button data-action="start">START</button></div>
+      <div class="action-buttons"><button data-action="b" class="action-b">B</button><button data-action="a" class="action-a">A</button></div>
+      <div id="floatingPad" class="floating-pad hidden"><div id="floatingKnob"></div><span>حرّك هنا</span></div>
+    </div>
+    <div id="playerSheet" class="player-sheet hidden"><button data-setting="crt">CRT: <span id="crtValue">إيقاف</span></button><button data-setting="mute">الصوت: <span id="muteValue">تشغيل</span></button><button data-setting="turbo">Turbo: <span id="turboValue">إيقاف</span></button><button data-setting="swap">تبديل A/B: <span id="swapValue">إيقاف</span></button><button data-setting="mirror">عكس الاتجاه: <span id="mirrorValue">إيقاف</span></button><button data-setting="pads">إخفاء الأزرار</button><button data-setting="float">العصا العائمة</button><button data-setting="stretch">تمديد الشاشة</button><button data-setting="wake">إبقاء الشاشة مضيئة: <span id="wakeValue">تشغيل</span></button><button data-setting="speed">⏩ السرعة: <span id="speedValue">1x</span></button><button data-setting="padsize">🔲 حجم الأزرار: <span id="padSizeValue">100%</span></button><button data-setting="padalpha">👁 شفافية الأزرار: <span id="padAlphaValue">62%</span></button><button data-setting="theme">🎨 الثيم: <span id="themeValue">أزرق</span></button><button id="importBackupBtn" type="button">استيراد حفظ</button></div>
+    <div id="playerToast" class="player-toast hidden"></div>
+  </section>
+
+  <div id="installModal" class="modal-backdrop hidden" role="dialog" aria-modal="true"><section class="install-card"><button class="close-button" id="closeInstall" type="button">×</button><span class="section-index">INSTALL / IPHONE</span><h2>أضف الأركيد إلى شاشتك</h2><ol><li>افتح هذا الرابط في <b>Safari</b> على iPhone.</li><li>اضغط زر المشاركة <b>□↑</b> أسفل الشاشة.</li><li>اختر <b>إضافة إلى الشاشة الرئيسية</b> ثم «إضافة».</li></ol><p>بعدها افتحه من الأيقونة ليظهر كتطبيق مستقل. اتصل بالإنترنت أول مرة لتنزيل اللعبة المضمّنة؛ ثم تبقى على الجهاز مع ملفاتك وحفظك المحلي.</p></section></div>
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="/storage.js"></script>
+  <script src="/vendor/jsnes.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
