@@ -67,14 +67,14 @@
   function bundledCover(game) {
     if (game.cover) return game.cover;
     const m = /^bundled:(game\d+)$/.exec(game.id || "");
-    return m ? `/covers/cover${m[1].slice(4)}.png` : null;
+    return m ? `./covers/cover${m[1].slice(4)}.png` : null;
   }
   function gameRegion(game) { return game.region || (String(game.id || "").startsWith("bundled:") ? "NTSC" : "NES"); }
 
   async function seedBundledGames() {
     let catalog;
     try {
-      const response = await fetch("/games/catalog.json", { cache: "no-store" });
+      const response = await fetch("./games/catalog.json", { cache: "no-store" });
       if (!response.ok) throw new Error(`Catalog request failed (${response.status})`);
       catalog = await response.json();
     } catch (error) {
@@ -87,7 +87,7 @@
     for (const entry of catalog.games) {
       if (!entry || !/^[a-z0-9-]+$/.test(entry.id || "") ||
           typeof entry.title !== "string" || !entry.title.trim() || entry.title.length > 80 ||
-          entry.filename !== `${entry.id}.nes` || entry.url !== `/games/${entry.filename}` ||
+          entry.filename !== `${entry.id}.nes` || entry.url !== `./games/${entry.filename}` ||
           !Number.isInteger(entry.size) || entry.size < 16 || entry.size > MAX_ROM_BYTES ||
           !/^[a-f0-9]{64}$/.test(entry.sha256 || "")) continue;
 
@@ -528,7 +528,7 @@
 
     if (!usingWorklet && audioContext.audioWorklet && window.AudioWorkletNode && window.isSecureContext) {
       try {
-        await audioContext.audioWorklet.addModule("/audio-worklet.js");
+        await audioContext.audioWorklet.addModule("./audio-worklet.js");
         audioWorklet = new AudioWorkletNode(audioContext, "hjs-arcade-audio", { numberOfOutputs: 1, outputChannelCount: [2] });
         audioWorklet.connect(audioGain);
         usingWorklet = true;
@@ -770,7 +770,7 @@
   async function registerServiceWorker() {
     if (!("serviceWorker" in navigator) || !window.isSecureContext) return;
     try {
-      const registration = await navigator.serviceWorker.register("/sw.js", { scope: "/" });
+      const registration = await navigator.serviceWorker.register("./sw.js");
       registration.update().catch(() => {});
     } catch (error) { console.warn("Service worker registration failed", error); }
   }
