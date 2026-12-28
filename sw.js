@@ -1,4 +1,4 @@
-const CACHE = "hjs-shell-v14";
+const CACHE = "hjs-shell-v15";
 const BASE = self.registration.scope; // works at "/" and under "/hjs-arcade/" alike
 const SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./storage.js", "./audio-worklet.js", "./vendor/jsnes.min.js", "./manifest.webmanifest", "./games/catalog.json", "./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png", "./covers/cover01.png", "./covers/cover02.png", "./covers/cover03.png", "./covers/cover04.png"].map(p => new URL(p, BASE).href);
 const CATALOG_URL = new URL("./games/catalog.json", BASE).href;
