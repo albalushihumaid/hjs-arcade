@@ -257,7 +257,7 @@
       "filename": "game26.nes",
       "url": "./games/game26.nes",
       "size": 262160,
-      "sha256": "3f10699d1d0b39451c80dfd0fd78ceb1205e767ae53197b159b59206839f07f9",
+      "sha256": "49136b412ff61beac6e40d0bbcd8691a39a50cd2744fdcdde3401eed53d71edf",
       "cover": "./covers/cover26.png",
       "region": "NTSC"
     },
@@ -266,8 +266,8 @@
       "title": "اللعبة 27",
       "filename": "game27.nes",
       "url": "./games/game27.nes",
-      "size": 24592,
-      "sha256": "7d5f77878af7646296d994da14b25213741f6e0e0bc5deadd32a406d044a5788",
+      "size": 262160,
+      "sha256": "e00583f6db4cf3709416e93c5c9e5cafe92fbde9a3a1da34cd30770c5d20a2d9",
       "cover": "./covers/cover27.png",
       "region": "NTSC"
     },
