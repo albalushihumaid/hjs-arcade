@@ -819,8 +819,9 @@
         deferredPrompt = null;
         return;
       }
-      $("installStepsIos").classList.toggle("hidden", !isApple);
-      $("installStepsAndroid").classList.toggle("hidden", isApple);
+      // تعليمات الآيفون تظهر دائماً أولاً، وتعليمات أندرويد تحتها — لا إخفاء حسب كشف الجهاز
+      $("installStepsIos").classList.remove("hidden");
+      $("installStepsAndroid").classList.remove("hidden");
       $("installAlready").classList.toggle("hidden", !isStandalone);
       $("installModal").classList.remove("hidden");
     });
