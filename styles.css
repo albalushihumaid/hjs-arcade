@@ -47,3 +47,8 @@ body.lightgfx .game-stage canvas.crt{filter:none}
   .touch-controls.controls-hidden .system-buttons,
   .touch-controls.controls-hidden .floating-pad { display: none; }
 }
+
+/* إخفاء عام + هيدر مدمج على الشاشات الصغيرة (زر التثبيت الجديد) */
+.hidden{display:none!important}
+@media(max-width:560px){.app-header{padding-inline:10px}.brand{gap:7px}.brand-mark{width:28px;height:28px}.brand small{display:none}.header-actions{gap:5px;min-width:0}.header-actions .outline-button,.header-actions .primary-button{padding:8px 8px;font-size:11px;white-space:nowrap}}
+@media(max-width:560px){.header-actions .outline-button,.header-actions .primary-button{padding:7px 7px;font-size:10px;gap:4px}.brand-mark{width:26px;height:26px}.brand strong{font-size:13px}html,body{overflow-x:hidden}}

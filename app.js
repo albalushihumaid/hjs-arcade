@@ -808,11 +808,24 @@
   function setupInstallPrompt() {
     let deferredPrompt = null;
     window.addEventListener("beforeinstallprompt", event => { event.preventDefault(); deferredPrompt = event; });
-    $("installHint").addEventListener("click", () => $("installModal").classList.remove("hidden"));
+    const isApple = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    const btn = $("installHint");
+    if (isStandalone) { btn.textContent = "✓ مثبت"; btn.title = "التطبيق مثبت على الشاشة الرئيسية"; }
+    btn.addEventListener("click", async () => {
+      // Android/Chrome: تثبيت حقيقي بضغطة واحدة عند توفر حدث المتصفح
+      if (deferredPrompt && !isApple) {
+        try { deferredPrompt.prompt(); await deferredPrompt.userChoice; } catch {}
+        deferredPrompt = null;
+        return;
+      }
+      $("installStepsIos").classList.toggle("hidden", !isApple);
+      $("installStepsAndroid").classList.toggle("hidden", isApple);
+      $("installAlready").classList.toggle("hidden", !isStandalone);
+      $("installModal").classList.remove("hidden");
+    });
     $("closeInstall").addEventListener("click", () => $("installModal").classList.add("hidden"));
-    if (deferredPrompt && !/iphone|ipad|ipod/i.test(navigator.userAgent)) {
-      $("installHint").addEventListener("dblclick", async () => { deferredPrompt.prompt(); deferredPrompt = null; });
-    }
+    $("installModal").addEventListener("click", event => { if (event.target === $("installModal")) $("installModal").classList.add("hidden"); });
   }
 
   function setupFileInputs() {

@@ -25,7 +25,7 @@
     <div class="header-actions">
       <button id="shareBtn" class="outline-button" type="button" title="مشاركة الرابط">📤 شارك</button>
       <button id="downloadGamesBtn" class="outline-button" type="button" title="تحميل الألعاب المدمجة إلى هذا الجهاز">⬇ الألعاب</button>
-      <button id="installHint" class="icon-button" type="button" aria-label="طريقة التثبيت" title="طريقة التثبيت">□↑</button>
+      <button id="installHint" class="outline-button" type="button" aria-label="تثبيت التطبيق على الشاشة الرئيسية" title="تثبيت التطبيق على الشاشة الرئيسية">⬇ ثبّت</button>
       <button id="addGamesBtn" class="primary-button" type="button"><span>＋</span> أضف ألعابك</button>
     </div>
   </header>
@@ -97,7 +97,7 @@
     <div id="playerToast" class="player-toast hidden"></div>
   </section>
 
-  <div id="installModal" class="modal-backdrop hidden" role="dialog" aria-modal="true"><section class="install-card"><button class="close-button" id="closeInstall" type="button">×</button><span class="section-index">INSTALL / IPHONE</span><h2>أضف الأركيد إلى شاشتك</h2><ol><li>افتح هذا الرابط في <b>Safari</b> على iPhone.</li><li>اضغط زر المشاركة <b>□↑</b> أسفل الشاشة.</li><li>اختر <b>إضافة إلى الشاشة الرئيسية</b> ثم «إضافة».</li></ol><p>بعدها افتحه من الأيقونة ليظهر كتطبيق مستقل. اتصل بالإنترنت أول مرة لتنزيل اللعبة المضمّنة؛ ثم تبقى على الجهاز مع ملفاتك وحفظك المحلي.</p></section></div>
+  <div id="installModal" class="modal-backdrop hidden" role="dialog" aria-modal="true"><section class="install-card"><button class="close-button" id="closeInstall" type="button">×</button><span class="section-index">INSTALL / HOME SCREEN</span><h2>أضف الأركيد إلى شاشتك</h2><div id="installStepsIos"><p><b>على الآيفون (iOS 26):</b></p><ol><li>اضغط زر النقاط <b>(•••)</b> بجانب شريط العنوان في Safari — كما في صورتك تماماً.</li><li>اضغط <b>«إجراءات علامة التبويب»</b> في آخر القائمة.</li><li>اختر <b>«إضافة إلى الشاشة الرئيسية»</b> ثم «إضافة».</li></ol><p>على إصدارات iOS الأقدم: زر المشاركة <b>□↑</b> أسفل الشاشة ← «إضافة إلى الشاشة الرئيسية».</p></div><div id="installStepsAndroid" class="hidden"><p><b>على أندرويد:</b> اضغط زر «ثبّت» مرة أخرى واختر «تثبيت» من نافذة المتصفح، أو من قائمة Chrome ‏(⋮) ← «إضافة إلى الشاشة الرئيسية».</p></div><p id="installAlready" class="hidden">أنت تفتح الموقع الآن من أيقونة الشاشة الرئيسية — التطبيق مثبت أصلاً ✅</p><p>بعدها افتحه من الأيقونة ليظهر كتطبيق مستقل بملء الشاشة. الألعاب تبقى محفوظة على جهازك حتى دون اتصال.</p></section></div>
   <div id="toast" class="toast hidden" role="status"></div>
 
   <script src="./storage.js"></script>
