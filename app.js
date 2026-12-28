@@ -122,9 +122,11 @@
           await DB.del(SAVE_STORE, stateKey(previous));
           await DB.del(SAVE_STORE, sramKey(previous));
         }
+        // Store ROM bytes as a plain number array: iOS Safari's IndexedDB
+        // cannot reliably persist Blob/File objects, which left the library empty.
         const record = {
           id, title: previous?.title || entry.title, filename: entry.filename,
-          rom: new Blob([bytes], { type: "application/octet-stream" }), size: bytes.byteLength,
+          rom: Array.from(new Uint8Array(bytes)), size: bytes.byteLength,
           addedAt: previous?.addedAt || Date.now(), bundled: true, bundledSha256: entry.sha256, cover: entry.cover || null, region: entry.region || "NTSC"
         };
         await DB.set(GAME_STORE, gameKey(record), record);
@@ -257,6 +259,23 @@
     }
   }
 
+  // Manual "download games" button: re-runs seeding on demand (useful on iOS
+  // when the first automatic pass stored nothing) and reports the result.
+  async function downloadBundledGames() {
+    showToast("جارٍ تحميل الألعاب إلى هذا الجهاز…");
+    try {
+      await seedBundledGames();
+      const stored = await DB.all(GAME_STORE).catch(() => []);
+      const bundled = stored.filter(g => String(g.id || "").startsWith("bundled:")).length;
+      await refreshGames();
+      showToast(bundled > 0
+        ? `تم تحميل ${bundled} لعبة إلى هذا الجهاز ✓`
+        : "تعذر تحميل الألعاب: تحقق من الإنترنت ثم حاول مرة أخرى.");
+    } catch (error) {
+      showToast("تعذر تحميل الألعاب: " + (error?.message || error));
+    }
+  }
+
   async function importRomFiles(fileList) {
     const files = Array.from(fileList || []);
     if (!files.length) return;
@@ -277,7 +296,7 @@
         continue;
       }
       const id = crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-      const record = { id, title: file.name.replace(/\.nes$/i, ""), filename: file.name, rom: file, size: file.size, addedAt: Date.now() };
+      const record = { id, title: file.name.replace(/\.nes$/i, ""), filename: file.name, rom: Array.from(new Uint8Array(await file.arrayBuffer())), size: file.size, addedAt: Date.now() };
       await DB.set(GAME_STORE, gameKey(record), record);
       added++;
     }
@@ -323,11 +342,22 @@
     return binary;
   }
 
+  // ROMs are stored as plain number arrays (iOS-safe); older records may hold a Blob/File.
+  async function romBytes(game) {
+    const rom = game?.rom;
+    if (!rom) return null;
+    if (Array.isArray(rom)) return new Uint8Array(rom);
+    if (rom instanceof ArrayBuffer) return new Uint8Array(rom);
+    if (ArrayBuffer.isView(rom)) return new Uint8Array(rom.buffer, rom.byteOffset, rom.byteLength);
+    if (typeof rom.arrayBuffer === "function") return new Uint8Array(await rom.arrayBuffer());
+    return null;
+  }
+
   async function loadRom(game, resume) {
     if (!window.jsnes || typeof window.jsnes.NES !== "function") throw new Error("لم يتم تحميل محرك NES. تحقق من اتصال الإنترنت ثم أعد فتح التطبيق.");
-    const rom = game.rom;
-    if (!rom) throw new Error("ملف اللعبة غير موجود في تخزين الجهاز.");
-    const binary = bytesToBinary(await rom.arrayBuffer());
+    const romData = await romBytes(game);
+    if (!romData || !romData.length) throw new Error("ملف اللعبة غير موجود في تخزين الجهاز.");
+    const binary = bytesToBinary(romData.buffer.slice(romData.byteOffset, romData.byteOffset + romData.byteLength));
     const image = $("screen");
     const context = image.getContext("2d", { alpha: false });
     const frame = context.createImageData(256, 240);
@@ -788,6 +818,7 @@
   function setupFileInputs() {
     const pick = () => $("romPicker").click();
     ["addGamesBtn", "heroAddBtn", "emptyAddBtn"].forEach(id => $(id).addEventListener("click", pick));
+    ["downloadGamesBtn", "emptyDownloadBtn"].forEach(id => $(id)?.addEventListener("click", downloadBundledGames));
     $("romPicker").addEventListener("change", async event => {
       await importRomFiles(event.target.files);
       event.target.value = "";
